@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <meta name="description" content="A visually stunning clone of the Netflix Browse UI">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="nav" id="nav">
+        <div class="nav__left">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix Logo" class="nav__logo">
+            <ul class="nav__links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">TV Shows</a></li>
+                <li><a href="#">Movies</a></li>
+                <li><a href="#">New & Popular</a></li>
+                <li><a href="#">My List</a></li>
+            </ul>
+        </div>
+        <div class="nav__right">
+            <i class="fas fa-search nav__icon"></i>
+            <span class="nav__kids">Kids</span>
+            <i class="fas fa-bell nav__icon"></i>
+            <div class="nav__avatar-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="User Avatar" class="nav__avatar">
+                <i class="fas fa-caret-down"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Billboard / Hero Section -->
+    <header class="banner">
+        <div class="banner__contents">
+            <h1 class="banner__title">Stranger Things</h1>
+            <div class="banner__buttons">
+                <button class="banner__button play-btn"><i class="fas fa-play"></i> Play</button>
+                <button class="banner__button info-btn"><i class="fas fa-info-circle"></i> More Info</button>
+            </div>
+            <h2 class="banner__description">
+                When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.
+            </h2>
+        </div>
+        <div class="banner--fadeBottom"></div>
+    </header>
+
+    <!-- Movie Rows -->
+    <main class="main-content">
+        <!-- Netflix Originals Row (Large Posters) -->
+        <section class="row">
+            <h2 class="row__title">Netflix Originals</h2>
+            <div class="row__container">
+                <button class="slider-btn slider-btn-left"><i class="fas fa-chevron-left"></i></button>
+                <div class="row__posters row__posters--large" id="originals">
+                    <!-- Posters will be injected by JS -->
+                </div>
+                <button class="slider-btn slider-btn-right"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Trending Now Row -->
+        <section class="row">
+            <h2 class="row__title">Trending Now</h2>
+            <div class="row__container">
+                <button class="slider-btn slider-btn-left"><i class="fas fa-chevron-left"></i></button>
+                <div class="row__posters" id="trending">
+                    <!-- Posters will be injected by JS -->
+                </div>
+                <button class="slider-btn slider-btn-right"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Top Rated Row -->
+        <section class="row">
+            <h2 class="row__title">Top Rated</h2>
+            <div class="row__container">
+                <button class="slider-btn slider-btn-left"><i class="fas fa-chevron-left"></i></button>
+                <div class="row__posters" id="top-rated">
+                    <!-- Posters will be injected by JS -->
+                </div>
+                <button class="slider-btn slider-btn-right"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Action Movies Row -->
+        <section class="row">
+            <h2 class="row__title">Action Movies</h2>
+            <div class="row__container">
+                <button class="slider-btn slider-btn-left"><i class="fas fa-chevron-left"></i></button>
+                <div class="row__posters" id="action">
+                    <!-- Posters will be injected by JS -->
+                </div>
+                <button class="slider-btn slider-btn-right"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__socials">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-youtube"></i>
+        </div>
+        <ul class="footer__links">
+            <li><a href="#">Audio Description</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Gift Cards</a></li>
+            <li><a href="#">Media Center</a></li>
+            <li><a href="#">Investor Relations</a></li>
+            <li><a href="#">Jobs</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Legal Notices</a></li>
+            <li><a href="#">Cookie Preferences</a></li>
+            <li><a href="#">Corporate Information</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+        <div class="footer__service">
+            <button>Service Code</button>
+        </div>
+        <p class="footer__copyright">© 1997-2023 Netflix, Inc.</p>
+    </footer>
+
+    <!-- Movie Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <span class="modal__close" id="modalClose"><i class="fas fa-times"></i></span>
+            <div class="modal__video-container">
+                <iframe id="modalVideo" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <div class="modal__info">
+                <h2 id="modalTitle">Movie Title</h2>
+                <div class="modal__meta">
+                    <span class="match">98% Match</span>
+                    <span>2023</span>
+                    <span class="age">16+</span>
+                    <span>2h 15m</span>
+                    <span class="hd">HD</span>
+                </div>
+                <p class="modal__desc" id="modalDesc">
+                    This is a dummy description for the movie. Netflix uses this space to describe the plot, showcase the cast, and give you a brief overview of what you are about to watch. Enjoy your time streaming!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
